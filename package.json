@@ -1,0 +1,12 @@
+{
+  "name": "xyrendo-grand-prix",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1"
+  },
+  "type": "module"
+}

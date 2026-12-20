@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Xyrendo GP · Сингапур · Ты против Codex и Gemini</title>
+<meta name="description" content="Гонка по ночному Сингапуру. Садись за руль жёлтой XR-01 и попробуй обогнать автопилоты Codex и Gemini на трассе из видео Xyrendo.">
+<style>/*CSS*/</style>
+</head>
+<body>
+<canvas id="screen"></canvas>
+<div id="load">XYRENDO GP　 /　 Строим трассу…</div>
+<main id="menu" hidden>
+ <div class="brand"><svg viewBox="0 0 46 28" width="42" height="28"><path d="M0 0h13l9 12L33 0h13L32 14l10 14H29l-8-10-9 10H0l14-14Z" fill="currentColor"/><path d="M13 0h6l6 8-3 3Z" fill="#fff"/></svg> XYRENDO <span>GP</span></div>
+ <div id="vault" hidden>
+
+  <button id="recent" hidden>Последний заезд</button>
+  <button id="import">Открыть .mnr</button>
+  <input id="file" type="file" accept=".mnr" hidden>
+ </div>
+ <div id="hero">
+  <div class="kicker"><i></i> СИНГАПУР　/　НОЧНОЙ ГРАН-ПРИ</div>
+  <h1>GRAND<br><em>PRIX</em></h1>
+  <div id="lineup"><span>Ты</span><span>Codex <small>Astra</small></span><span>Gemini <small>Carbon</small></span></div>
+  <p id="about"></p>
+  <div class="startRow"><button id="play" disabled>Подготовка…</button><button id="train">Тренировка</button></div>
+  <label id="withGhost"><input type="checkbox" id="ghost" checked> Тренироваться с тенью Xyrendo <b>1:37.110</b></label>
+  <div id="record" role="status"></div>
+ </div>
+ <div id="helpbar"><button id="instructions">Управление</button><button id="quality">Графика · Авто</button><button id="full">На весь экран</button></div>
+</main>
+<section id="hud" hidden>
+ <div id="times"><small id="lap">КРУГ 01</small><strong id="clock">0:00.000</strong><div id="sector"><i></i><i></i><i></i></div><b id="best"></b><div id="previous"></div>
+  <div id="ranking" hidden></div><div id="ghostStatus" hidden></div></div>
+ <div id="blindLeft" class="blind" hidden>◀</div><div id="blindRight" class="blind" hidden>▶</div>
+ <div id="next"><span id="arrow"></span> <div><b id="distance"></b><small id="target"></small></div></div>
+ <div id="notice"></div>
+ <div id="count"></div>
+ <div id="way"><canvas id="map" width="440" height="440"></canvas><div id="zone"></div></div>
+ <div id="cluster">
+  <div class="speed"><div id="gear">1</div><b id="kmh">000</b> <small>КМ/Ч</small></div>
+  <div id="rpm"><div></div></div><div class="stats"><b id="revs"></b><b id="mode"></b></div>
+ </div>
+ <div id="corner"><button id="recover" title="Вернуться на трассу" aria-label="Возврат на трассу">↺</button><button id="view" aria-label="Камера">◉</button><button id="pause" aria-label="Пауза">Ⅱ</button></div>
+ <div id="foothelp">WASD　/　Стрелки　 ·　 C　Камера　 ·　 1　Салон　 ·　 R　На трассу　 ·　 Esc　Пауза</div>
+ <div id="touch">
+  <button data-drive="KeyA">◀</button><button data-drive="KeyD">▶</button><button data-drive="Space">Ручник</button><button data-drive="KeyS">Тормоз</button><button data-drive="KeyW">Газ</button>
+ </div>
+</section>
+<section id="results" hidden aria-labelledby="outcome">
+ <div class="summary">
+  <div class="kicker"><i></i> <span id="eventName"></span></div>
+  <h2 id="outcome"></h2>
+  <table><thead><tr><th>Место</th><th>Пилот</th><th>Контакты</th><th>Возвраты</th><th>Время</th></tr></thead><tbody id="podium"></tbody></table>
+  <p id="resultNote"></p>
+  <div id="actions"><button id="watch">▶ Смотреть трансляцию</button><button id="save">Скачать .mnr</button><button id="exitRace">В меню</button></div>
+ </div>
+</section>
+<button id="audio" aria-label="Звук" aria-pressed="true">Звук　◖))</button>
+<canvas id="tv" width="1920" height="1080" hidden></canvas>
+<div id="deck" hidden>
+ <div id="scrub"><input id="timeline" type="range" min="0" step="0.01" value="0" aria-label="Хронометраж трансляции"><output id="tvTime"></output></div>
+ <div id="console">
+  <button id="toggle">Пауза</button>
+  <button id="auto" title="Автоматическая режиссура (A)">Авто</button>
+  <select id="focus" aria-label="Пилот"><option value="-1">Все пилоты</option></select>
+  <select id="angle" aria-label="Камера"><option value="-1">Все камеры</option></select>
+  <select id="pace" aria-label="Скорость воспроизведения"><option value="0.25">×0,25</option><option value="0.5">×0,5</option><option value="1" selected>×1</option><option value="1.5">×1,5</option></select>
+  <select id="events" aria-label="Моменты"><option value="">Моменты</option></select>
+  <button id="recordTV" title="Записать весь эфир со звуком с начала">● Видео 1080p</button>
+  <button id="backup">Скачать .mnr</button>
+  <button id="hide" title="Скрыть панель (H)">Скрыть</button>
+  <button id="closeTV" title="Выйти из эфира (Esc)">Выйти</button>
+ </div>
+</div>
+<button id="showTV" hidden>Панель · H</button>
+<button id="stopRec" hidden>Отменить запись</button>
+<div id="message" role="status" hidden></div>
+<dialog id="how">
+ <h2>За рулём</h2>
+ <dl><dt>W / ↑</dt><dd>Газ</dd><dt>S / ↓</dt><dd>Тормоз, удерживать для заднего хода</dd>
+ <dt>A D / ← →</dt><dd>Поворот</dd><dt>Пробел</dt><dd>Ручной тормоз</dd><dt>1</dt><dd>Вид из салона</dd><dt>C / V</dt><dd>Сменить камеру / смотреть назад</dd><dt>R</dt><dd>Вернуться на дорогу, штраф 3 с</dd><dt>P / Esc</dt><dd>Пауза</dd><dt>M</dt><dd>Звук</dd></dl>
+ <p>В гонке ты на жёлтой машине против Codex и Gemini. В тренировке можно отключить тень Xyrendo. Тень повторяет первый заезд автора и не участвует в столкновениях. Лучшее время для каждого режима сохраняется только в твоём браузере.</p>
+ <p>На стартовой прямой столкновения отключены для всех. Возврат задерживает машину на три секунды. Побеждает первый, кто прошёл все секторы и пересёк финиш. Лимит заезда — три минуты.</p>
+ <p>На геймпаде используй левый стик, RT и LT. Кнопка Y меняет камеру, X возвращает на трассу, Start ставит на паузу.</p>
+ <p>В трансляции 1–3 выбирают машину, C меняет камеру, A включает авторежиссуру. Пробел ставит эфир на паузу, стрелки перематывают на 5 секунд, H скрывает панель.</p>
+ <p>Кнопка «Видео 1080p» записывает весь эфир с начала. Держи вкладку открытой. В файл попадут игра, графика и звук гонки. Файл .mnr позволяет снова открыть заезд в этой сборке.</p>
+ <button id="restore">Открыть свой файл .mnr</button>
+ <button id="close">Понятно</button>
+</dialog>
+<script>/*JS*/</script>
+</body></html>
